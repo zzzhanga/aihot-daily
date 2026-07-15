@@ -1,0 +1,36 @@
+.errorPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vw;
+  background: var(--paper);
+}
+
+.errorPage > span {
+  color: var(--orange);
+  font: 900 11px/1 "Courier New", monospace;
+  letter-spacing: 0.16em;
+}
+
+.errorPage h1 {
+  max-width: 780px;
+  margin: 20px 0;
+  font-family: "Songti SC", serif;
+  font-size: clamp(46px, 8vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.errorPage p { color: var(--muted); font-size: 14px; }
+
+.errorPage button {
+  margin-top: 25px;
+  padding: 14px 18px;
+  border: 2px solid var(--ink);
+  background: var(--lime);
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  font-weight: 900;
+}
