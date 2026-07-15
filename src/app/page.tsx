@@ -1,5 +1,5 @@
 import { getBeijingToday, getDailyReport, normalizeRequestedDate } from "@/lib/aihot";
-import Link from "next/link";
+import { SiteNav } from "@/app/components/SiteNav";
 import styles from "./page.module.css";
 
 type PageProps = {
@@ -21,16 +21,6 @@ function ArrowUpRight() {
   );
 }
 
-function SignalMark() {
-  return (
-    <span className={styles.signalMark} aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}
-
 export default async function Home({ searchParams }: PageProps) {
   const params = await searchParams;
   const requestedDate = normalizeRequestedDate(first(params.date));
@@ -46,21 +36,10 @@ export default async function Home({ searchParams }: PageProps) {
         跳到日报正文
       </a>
 
-      <header className={styles.topbar} id="top">
-        <div className={styles.topbarInner}>
-          <Link className={styles.brand} href="/" aria-label="AI 日知社首页">
-            <span className={styles.brandSeal}>AI</span>
-            <span>
-              <strong>日知社</strong>
-              <small>DAILY SIGNAL</small>
-            </span>
-          </Link>
-
-          <div className={styles.liveStatus}>
-            <SignalMark />
-            <span>AI HOT · 免费观察雷达</span>
-          </div>
-
+      <SiteNav
+        active="aihot"
+        status="AI HOT · 免费观察雷达"
+        tools={
           <form className={styles.dateForm} method="get" action="/">
             <label htmlFor="issue-date">查阅往期</label>
             <input
@@ -72,8 +51,8 @@ export default async function Home({ searchParams }: PageProps) {
             />
             <button type="submit">打开</button>
           </form>
-        </div>
-      </header>
+        }
+      />
 
       <main id="daily-content">
         <section className={styles.hero} aria-labelledby="hero-title">
